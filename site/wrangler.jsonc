@@ -1,0 +1,18 @@
+{
+  // Skiftplan pages on runeball.no/skiftplan. Behind Cloudflare Access ("All Workers") unless a
+  // bypass is added; the public copy runs on skiftplan.runeball.no (Hetzner, Caddy).
+  // Deploy: cd site && npx wrangler@4.176.0 deploy
+  "name": "skiftplan-site",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "routes": [
+    { "pattern": "runeball.no/skiftplan*", "zone_name": "runeball.no" },
+    { "pattern": "runeball.no/Skiftplan*", "zone_name": "runeball.no" }
+  ],
+  "workers_dev": false
+}
